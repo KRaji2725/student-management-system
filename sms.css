@@ -1,0 +1,88 @@
+*{
+    margin: 0%;
+    padding: 0%;
+     /* background:rgba(220, 220, 220, 0.54); */
+}
+#full-box{
+    height: 100vh;
+    width: 100vw;
+    background:rgba(220, 220, 220, 0.54);
+}
+
+ 
+#table-box{
+    background:rgba(220, 220, 220, 0.54);
+}
+#sms{
+    text-align: center;
+   font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+   font-style:italic;
+   font-size: 150%;
+   padding: 1%;
+}
+#reg,#rec{
+     text-align: center;
+      font-style:italic;
+      margin-top: 1%;
+}
+#form{
+    /* height: 500px;
+    width: 500px;
+    background: #000; */
+     margin-left: 40%;
+     /* display: block; */
+}
+ label{
+      /* margin-left: 30%; */
+    margin-top: 2%;
+    display: block; 
+    font-size: 15px; 
+}
+#name,#dept,#reg-num,#cgpa{
+      /* margin-left: 30%;
+    margin-top: 2%; */
+    padding-left: 7px;
+    height: 25px;
+    width: 30%;
+    border-radius: 3px;
+    /* border: none; */
+    /* display: block; */
+}
+
+#submit,#reset{
+     margin-left:45%;
+    margin-top: 1%;
+    height: 25px;
+    width: 10%;
+    border-radius: 10px;
+    border: none;
+    display: block;
+    background-color: #007BFF;
+    color: white;
+    cursor: pointer;
+   
+}
+table,th,tr{
+    border: 1px solid;
+    border-collapse:collapse;
+    /* width: 100px; */
+    padding: 8px;
+      
+}
+#table{
+    margin-top: 2%;
+    margin-left: 33%;
+}
+td{
+    border: 1px solid black;
+    padding: 8px;
+}
+th{
+    font-size: smaller;
+    background:rgba(140, 211, 136, 0.553);
+}
+#op-srch,#user-srch{
+    display: block;
+    margin-left: 30%;
+    margin-top: 2%;
+}

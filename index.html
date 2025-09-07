@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>studentmanagementsystem</title>
+</head>
+<link rel="stylesheet" href="./sms.css">
+
+<body>
+    <div id="full-box">
+        <div id="data-box">
+            <p id="sms">Student Management System</p>
+            <hr>
+            <h3 id="reg">Student Registration</h3>
+            <div id="form">
+            
+            <label for="">Enter student name</label>
+            <input type="text" id="name" placeholder="NAME">
+             <label for="">Department</label>
+            <input type="text" id="dept" placeholder="DEPARTMENT">
+            <label for="">RegisterNumber</label>
+            <input type="number" id="reg-num" placeholder="REGISTER NUMBER">
+            <label for="">CGPA</label>
+            <input type="number" id="cgpa" placeholder="CGPA">
+            </div>
+            <button id="submit" onclick="subfun()">Submit</button>
+            <button id="reset" onclick="clearfun()">Clear</button>
+        </div>
+        <br>
+        <hr>
+        <div id="table-box">
+                          <h3 id="rec"> Record</h3>
+            <table id="table">
+               
+                <!-- <input type="search" placeholder="search" id="user-srch" onchange="searchfun()">
+                <p id="op-srch"></p> -->
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>RegisterNumber</th>
+                        <th>CGPA</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody id="userdata"></tbody>
+            </table>
+        </div>
+    </div>
+</body>
+<script>
+    var ipname = document.getElementById("name");
+    var ipdept = document.getElementById("dept");
+    var ipreg = document.getElementById("reg-num");
+    var ipcgpa = document.getElementById("cgpa");
+    var data = document.getElementById("userdata");
+    //   var nameval = ipname.value;
+    //    var deptval = ipdept.value;
+    //      var regval = ipreg.value;
+    //      var cgpaval = ipcgpa.value;
+    var store = [];
+    function subfun() {
+        var nameval = ipname.value;
+        var deptval = ipdept.value;
+        var regval = ipreg.value;
+        var cgpaval = ipcgpa.value;
+        if (nameval && deptval && regval && cgpaval) {
+            var newrow = data.insertRow();
+
+            var namecell = newrow.insertCell();
+            var deptcell = newrow.insertCell();
+            var regcell = newrow.insertCell();
+            var cgpacell = newrow.insertCell();
+            var delcell = newrow.insertCell()
+
+            namecell.textContent = nameval;
+            deptcell.textContent = deptval;
+            regcell.textContent = regval;
+            cgpacell.textContent = cgpaval;
+            //del button
+            var delbutton = document.createElement("button")
+            delbutton.innerText = "Delete";
+            Object.assign(delbutton.style, {
+                height: "25px",
+                fontSize: "small",
+                borderRadius: "8px",
+                border: "none",
+                display: "block",
+                backgroundColor: "red",
+                color: "white",
+                cursor: "pointer"
+            })
+            delbutton.onclick = delfun;
+            function delfun() {
+            newrow.remove()
+            };
+            delcell.appendChild(delbutton);
+            var obj = { "stuname": nameval, "studept": deptval, "stureg": regval, "studcgpa": cgpaval }
+            store.push(obj)
+            console.log(store)
+            var objtostring = JSON.stringify(store);
+            localStorage.setItem("detail", objtostring);
+
+
+            //   var obj={"stuname":nameval,"studept":deptval,"stureg":regval,"studcgpa":cgpaval}
+            //   store.push(obj)
+            //   console.log(obj)
+            //  var objtostring=JSON.stringify(store);
+            //      localStorage.setItem("detail",objtostring);
+        }
+
+
+
+
+        else {
+            alert("enter missing value")
+        }
+    }
+    function clearfun(){
+        document.getElementById("name").value=' ';
+         document.getElementById("dept").value=' ';
+    document.getElementById("reg-num").value=' ';
+    document.getElementById("cgpa").value=' ';
+    document.getElementById("userdata").value=' ';
+    
+    }
+
+
+</script>
+
+</html>
